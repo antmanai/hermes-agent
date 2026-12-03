@@ -401,6 +401,7 @@ export default function App() {
   const isDocsRoute = pathname === "/docs" || pathname === "/docs/";
   const normalizedPath = pathname.replace(/\/$/, "") || "/";
   const isChatRoute = normalizedPath === "/chat";
+  const isKanbanRoute = normalizedPath === "/kanban";
   const embeddedChat = isDashboardEmbeddedChatEnabled();
   // Defer mounting the persistent chat host (and its xterm chunk) until the
   // user has actually opened /chat at least once. Sticky after that so the
@@ -532,6 +533,7 @@ export default function App() {
           "bg-background-base",
         )}
         style={{
+          display: isKanbanRoute ? "none" : undefined,
           background:
             "var(--component-header-background, var(--background-base))",
           borderImage: "var(--component-header-border-image)",
@@ -555,7 +557,7 @@ export default function App() {
         </Typography>
       </header>
 
-      {mobileOpen && (
+      {mobileOpen && !isKanbanRoute && (
         <Button
           ghost
           aria-label={t.app.closeNavigation}
@@ -571,7 +573,7 @@ export default function App() {
           fixed lg:hidden header is h-14/z-40; previously each banner carried
           its own mt-14 AND the content kept pt-14, so two visible banners
           stacked three offsets (NS-656 review P3). One spacer, applied once. */}
-      <div aria-hidden className="h-14 shrink-0 lg:hidden" />
+      {!isKanbanRoute && <div aria-hidden className="h-14 shrink-0 lg:hidden" />}
       <PluginSlot name="header-banner" />
       <ShellNotices status={sidebarStatus} />
 
@@ -591,6 +593,7 @@ export default function App() {
               collapsed && "lg:w-14",
             )}
             style={{
+              display: isKanbanRoute ? "none" : undefined,
               background:
                 "var(--component-sidebar-background, var(--background-base))",
               clipPath: "var(--component-sidebar-clip-path)",
