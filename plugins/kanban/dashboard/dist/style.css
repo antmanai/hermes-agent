@@ -7,6 +7,7 @@
 
 .hermes-kanban {
   width: 100%;
+  font-size: 17px;
 }
 
 /* ---- Code/pre reset (theme-immune default) --------------------------- *
@@ -102,7 +103,7 @@
   gap: 0.5rem;
   padding: 0.25rem 0.25rem 0.35rem;
   font-weight: 600;
-  font-size: 0.85rem;
+  font-size: max(14px, 0.875rem);
   color: var(--color-foreground);
 }
 
