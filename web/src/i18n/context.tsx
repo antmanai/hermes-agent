@@ -48,6 +48,7 @@ export const LOCALE_META: Record<Locale, { name: string }> = Object.fromEntries(
 ) as Record<Locale, { name: string }>;
 
 const STORAGE_KEY = "hermes-locale";
+const DEFAULT_LOCALE: Locale = "ja";
 
 function isLocale(value: string): value is Locale {
   return (SUPPORTED_LOCALES as string[]).includes(value);
@@ -60,7 +61,7 @@ function getInitialLocale(): Locale {
   } catch {
     // SSR or privacy mode
   }
-  return "en";
+  return DEFAULT_LOCALE;
 }
 
 interface I18nContextValue {
@@ -70,9 +71,9 @@ interface I18nContextValue {
 }
 
 const I18nContext = createContext<I18nContextValue>({
-  locale: "en",
+  locale: DEFAULT_LOCALE,
   setLocale: () => {},
-  t: en,
+  t: TRANSLATIONS[DEFAULT_LOCALE],
 });
 
 export function I18nProvider({ children }: { children: ReactNode }) {
